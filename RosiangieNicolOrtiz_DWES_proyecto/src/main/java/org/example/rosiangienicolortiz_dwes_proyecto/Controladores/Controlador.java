@@ -23,26 +23,7 @@ import java.util.List;
 
 @Controller
 public class Controlador {
-    List<Pokemon> pokemones = new ArrayList<>();
 
-    public Controlador() {
-        pokemones = cargarPokemons();
-    }
-
-    public List<Pokemon> cargarPokemons() {
-        ClassPathResource json = new ClassPathResource("data/pokemon.json");
-        ObjectMapper mapper = new ObjectMapper();
-
-        try (InputStream entrada = json.getInputStream()) {
-            List<Pokemon> pokemons = mapper.readValue(entrada, new TypeReference<List<Pokemon>>() {
-            });
-            return pokemons;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
-    }
 
     @GetMapping("/")
     public String index(Model model) {
