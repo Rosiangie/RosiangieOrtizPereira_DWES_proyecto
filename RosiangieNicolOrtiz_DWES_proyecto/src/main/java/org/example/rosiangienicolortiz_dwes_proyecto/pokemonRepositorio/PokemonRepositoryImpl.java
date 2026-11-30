@@ -1,13 +1,12 @@
-package org.example.rosiangienicolortiz_dwes_proyecto.repositorios;
+package org.example.rosiangienicolortiz_dwes_proyecto.pokemonRepositorio;
 
-import org.example.rosiangienicolortiz_dwes_proyecto.Modelo.Pokemon;
+import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Pokemon;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Repository;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +51,7 @@ public class PokemonRepositoryImpl implements PokemonRepository{
     }
 
     @Override
-    public Pokemon findById(Long id) {
+    public Pokemon findById(Integer id) {
         Pokemon pokemon = null;
         for (Pokemon p : this.pokemones) {
             if (p.getId().equals(id)) {

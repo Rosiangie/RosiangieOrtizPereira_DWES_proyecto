@@ -1,8 +1,8 @@
-package org.example.rosiangienicolortiz_dwes_proyecto.Servicios;
+package org.example.rosiangienicolortiz_dwes_proyecto.pokemonServicio;
 
-import org.example.rosiangienicolortiz_dwes_proyecto.Modelo.Pokemon;
-import org.example.rosiangienicolortiz_dwes_proyecto.PokemonNulo;
-import org.example.rosiangienicolortiz_dwes_proyecto.repositorios.PokemonRepositoryImpl;
+import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Pokemon;
+import org.example.rosiangienicolortiz_dwes_proyecto.pokemonExcepciones.PokemonNulo;
+import org.example.rosiangienicolortiz_dwes_proyecto.pokemonRepositorio.PokemonRepositoryImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,7 +25,7 @@ public class PokemonServiceImpl implements PokemonServicio{
     }
 
     @Override
-    public Pokemon findById(Long id) {
+    public Pokemon findById(Integer id) {
         Pokemon p = this.repository.findById(id);
         if (p==null) {
             throw new PokemonNulo("El "+id+" No existe dentro de nuetra lista");
@@ -36,11 +36,15 @@ public class PokemonServiceImpl implements PokemonServicio{
 
     @Override
     public Pokemon delete(Pokemon pokemon) {
-        ;
+        if(pokemon==null){
+            throw new PokemonNulo("El pokemon el pokemon que intenta eliminar tiene ubn valor nulo");
+        }
+        return this.repository.delete(pokemon);
+
     }
 
     @Override
     public List<Pokemon> findByAll() {
-        return List.of();
+        return  this.repository.findByAll();
     }
 }
