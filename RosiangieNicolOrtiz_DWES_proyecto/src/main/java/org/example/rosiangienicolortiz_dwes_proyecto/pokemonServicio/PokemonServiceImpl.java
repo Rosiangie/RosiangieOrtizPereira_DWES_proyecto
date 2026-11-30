@@ -1,10 +1,13 @@
 package org.example.rosiangienicolortiz_dwes_proyecto.pokemonServicio;
 
+import org.example.rosiangienicolortiz_dwes_proyecto.DTOpokemon.PokemonDTO;
+import org.example.rosiangienicolortiz_dwes_proyecto.mapperPokemon.PokemonMapper;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Pokemon;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonExcepciones.PokemonNulo;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonRepositorio.PokemonRepositoryImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 @Service
 public class PokemonServiceImpl implements PokemonServicio{
@@ -16,35 +19,48 @@ public class PokemonServiceImpl implements PokemonServicio{
     }
 
     @Override
-    public Pokemon save(Pokemon pokemon) {
-        if(pokemon==null){
+    public PokemonDTO save(PokemonDTO pokemonDto) {
+        if(pokemonDto==null){
             throw new PokemonNulo("El pokemon no se puede gaurdar por esta vacio");
         }
+
+        Pokemon pokemon = PokemonMapper.toPokemon(pokemonDto);
         this.repository.save(pokemon);
-        return pokemon;
+        return pokemonDto;
     }
 
     @Override
-    public Pokemon findById(Integer id) {
+    public PokemonDTO findById(Integer id) {
         Pokemon p = this.repository.findById(id);
         if (p==null) {
             throw new PokemonNulo("El "+id+" No existe dentro de nuetra lista");
         }
-        return p;
+        PokemonDTO mapeo = PokemonMapper.toPokemonDTO(p);
+
+        return mapeo;
         }
 
 
     @Override
-    public Pokemon delete(Pokemon pokemon) {
+    public PokemonDTO delete(PokemonDTO pokemon) {
         if(pokemon==null){
             throw new PokemonNulo("El pokemon el pokemon que intenta eliminar tiene ubn valor nulo");
         }
-        return this.repository.delete(pokemon);
+        Pokemon mapeo = PokemonMapper.toPokemon(pokemon);
+
+        this.repository.delete(mapeo);
+        return pokemon;
 
     }
 
     @Override
-    public List<Pokemon> findByAll() {
-        return  this.repository.findByAll();
+    public List<PokemonDTO> findByAll() {
+        List<PokemonDTO> lista = new ArrayList<>();
+
+        for(int i = 0; i<this.repository.findByAll().size(); i++){
+            PokemonDTO p = PokemonMapper.toPokemonDTO(this.repository.findByAll().get(i));
+            lista.add(p);
+        }
+        return  lista;
     }
 }

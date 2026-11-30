@@ -1,6 +1,7 @@
 package org.example.rosiangienicolortiz_dwes_proyecto.pokemonControlador;
 
 import jakarta.validation.Valid;
+import org.example.rosiangienicolortiz_dwes_proyecto.DTOpokemon.PokemonDTO;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Entrenador;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Pokemon;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonServicio.PokemonServiceImpl;
@@ -43,15 +44,14 @@ public class PokemonControlador {
 
     @GetMapping("/pokemons/{id}")
     public String detalle(@PathVariable("id") Integer id, Model model) {
-        model.addAttribute("pokemon", this.service.findById(id));
-        Pokemon pokemon = service.findById(id);
+        PokemonDTO pokemon =  this.service.findById(id);
         if (pokemon == null) {
             return "notfound";
-        } else {
-
-            return "detalle";
-
         }
+        model.addAttribute("pokemon", this.service.findById(id));
+        return "detalle";
+
+
     }
 
 }
