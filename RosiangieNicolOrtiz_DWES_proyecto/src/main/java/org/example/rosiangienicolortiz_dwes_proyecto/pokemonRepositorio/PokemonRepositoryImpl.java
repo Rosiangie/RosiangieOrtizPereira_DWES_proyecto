@@ -44,7 +44,7 @@ public class PokemonRepositoryImpl implements PokemonRepository{
 
     }
 
-
+//Metodo que devuelve el listado ciompleto de los pokemones del listado
     @Override
     public List<Pokemon> findByAll() {
         return this.pokemones;
@@ -62,6 +62,7 @@ public class PokemonRepositoryImpl implements PokemonRepository{
         return pokemon;
 
     }
+    //Metedop ara gaurdar pokemones en el listado, si el id esta presente sustituye el pokemon antiguo por el nuevo. Sino existia el id lo añade.
     @Override
     public Pokemon save(Pokemon pokemon) {
         Pokemon p = pokemon;
@@ -79,7 +80,7 @@ public class PokemonRepositoryImpl implements PokemonRepository{
         return pokemon;
 
     }
-
+//Metodo que elimina pokemones si los que recibe no son nulos
     @Override
     public Pokemon delete(Pokemon pokemon) {
         if(pokemon!=null){
@@ -87,5 +88,10 @@ public class PokemonRepositoryImpl implements PokemonRepository{
             return pokemon;
         }
         return null;
+    }
+
+    @Override
+    public Pokemon findByName(String nombre) {
+        return pokemones.stream().filter(p -> nombre.equalsIgnoreCase(p.getName().toLowerCase())).findFirst().orElse(null);
     }
 }

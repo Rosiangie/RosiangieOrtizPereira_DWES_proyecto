@@ -9,4 +9,5 @@ public interface PokemonRepository {
     public Pokemon findById(Integer id);
     public Pokemon save(Pokemon pokemon);
     public Pokemon delete(Pokemon pokemon);
+    public Pokemon findByName(String nombre);
 }

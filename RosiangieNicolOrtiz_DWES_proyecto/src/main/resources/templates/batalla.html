@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/batalla.css">
+</head>
+<body>
+<div>
+    <h1>Batalla</h1>
+    <p> ID: <span th:text="${batalla.getId()}"></span></p>
+    <p> Estado <span th:text="${batalla.getEstadoBatalla()}"></span></p>
+    <p> Hora <span th:text="${batalla.getHora()}"></span></p>
+</div>
+<section class="pelea" th:if="${batalla.getUsuario() != null}" >
+    <div class="PokemonUsuario">
+        <h2>Pokemon Usuario</h2>
+        <p>Nombre: <span th:text="${batalla.getUsuario().getName()}"></span></span></p>
+        <p> Vida: <span th:text="${batalla.getVidaUsuario()}"></span></p>
+        <img class="pokemon-card" th:src="${batalla.getUsuario().getSprites().getFront_default()}">
+        <h3>Movimientos</h3>
+        <ul th:if="${batalla.movimientos != null}" th:each="movimiento : ${batalla.getMovimientos()}">
+        <li th:text="${movimiento.getName()}"></li>
+        </ul>
+    </div>
+    <h1 class="VS">VS</h1>
+    <div class="PokemonRival">
+        <h2>Pokemon Rival</h2>
+        <p>Nombre: <span th:text="${batalla.getRival().getName()}"></span></span></p>
+        <p> Vida: <span th:text="${batalla.getVidaRival()}"></span></p>
+        <img class="pokemon-card" th:src="${batalla.getRival().getSprites().getFront_default()}">
+        <h3>Movimientos</h3>
+        <ul th:if="${batalla.movimientos != null}" th:each="movimiento : ${batalla.getMovimientos()}">
+            <li th:text="${movimiento.getName()}"></li>
+        </ul>
+    </div>
+</section>
+</body>
+</html>

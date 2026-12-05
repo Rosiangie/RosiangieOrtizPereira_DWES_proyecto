@@ -1,0 +1,53 @@
+body {
+    font-family: sans-serif;
+    background: #1e293b;
+    color: #f8fafc;
+    margin: 20px;
+}
+
+.pelea {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pelea > div {
+    flex: 1;
+    background: #334155;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.pokemon-card {
+    width: 120px;
+    height: 120px;
+    margin: 10px 0;
+
+}
+.PokemonUsuario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.PokemonRival{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #1e293b;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+}
+.VS{
+    font-size: 150px;
+    color: yellow;
+}

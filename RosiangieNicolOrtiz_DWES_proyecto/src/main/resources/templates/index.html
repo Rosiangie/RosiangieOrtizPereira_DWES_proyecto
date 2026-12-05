@@ -12,7 +12,6 @@
     <form th:action="@{/pokemons}" method="post" th:object=${entrenador}>
        <fieldset>
            <legend>Entrenadores</legend>
-
         <div>
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre" th:field="*{nombre}">

@@ -63,4 +63,17 @@ public class PokemonServiceImpl implements PokemonServicio{
         }
         return  lista;
     }
+
+    @Override
+    public PokemonDTO findByName(String nombre) {
+        if(nombre==null||nombre.isBlank()){
+            throw new PokemonNulo("El valor del nombre no puede ser nulo");
+        }
+        Pokemon p = this.repository.findByName(nombre);
+        if(p==null){
+            throw new PokemonNulo("El Pokemon que intenta utilizar para la batalla no existe");
+        }
+        return PokemonMapper.toPokemonDTO(p);
+
+    }
 }
