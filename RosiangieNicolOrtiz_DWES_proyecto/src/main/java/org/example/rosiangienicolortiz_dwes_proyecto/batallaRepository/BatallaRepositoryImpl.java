@@ -62,18 +62,19 @@ public class BatallaRepositoryImpl implements BatallaRepository{
 
     @Override
     public Batalla save(Batalla batalla) {
-        Batalla b = findById(batalla.getId());
-        if(b==null){
-            b.setId(this.siguienteId);
+        if(batalla==null){
+            return null;}
+
+        batalla.setId(this.siguienteId);
             siguienteId++;
-            this.repository.add(b);
-        }
+            this.repository.add(batalla);
+
         for (int i = 0; i<this.repository.size(); i++){
             if(this.getRepository().get(i).getId().equals(batalla.getId())){
-                this.getRepository().set(i, b);
+                this.getRepository().set(i, batalla);
             }
         }
 
-        return null;
+        return batalla;
     }
 }

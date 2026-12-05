@@ -24,19 +24,29 @@ public class BatallaController {
         this.pokemonService = pokemonService;
     }
 
-    @GetMapping("/batalla")
-    public String formulario(@RequestParam(required = false) String nombre, Model model){
-        return "batalla";
-    }
+
+
     @PostMapping("/batalla")
     public String formulariol(@RequestParam String nombre, Model model){
         PokemonDTO p = this.pokemonService.findByName(nombre);
+        if(p==null){
+            return "redirect:/batalla";
+        }
         model.addAttribute("pokemon", p);
         Batalla b = this.service.save(p);
 
-        model.addAttribute("batalla", b);
-
-        return "batalla";
+        return "redirect:/batalla/"+ b.getId();
     }
+    @GetMapping("/batalla/{id}")
+    public String verBatalla(@PathVariable Long id, Model model) {
+        Batalla b = this.service.findById(id);
+        if (b == null) {
+            return "redirect:/pokemons";
+        }
+
+        model.addAttribute("batalla", b);
+        return "batalla"; // cambia por el nombre exacto de tu plantilla HTML sin .html
+    }
+
 
 }
