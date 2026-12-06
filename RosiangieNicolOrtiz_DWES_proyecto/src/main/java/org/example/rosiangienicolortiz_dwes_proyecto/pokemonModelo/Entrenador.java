@@ -1,4 +1,4 @@
-package org.example.rosiangienicolortiz_dwes_proyecto.Modelo;
+package org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

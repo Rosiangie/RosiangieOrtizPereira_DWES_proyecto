@@ -1,4 +1,4 @@
-package org.example.rosiangienicolortiz_dwes_proyecto.Modelo;
+package org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo;
 
 import java.util.Objects;
 

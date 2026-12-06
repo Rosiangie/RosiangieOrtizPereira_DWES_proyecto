@@ -1,0 +1,177 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.88)), url('/images/fondo.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px 24px;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #f87171;
+    margin: 12px 0 20px 0;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+main.pokemons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+main.pokemons > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.pokemon-container {
+    background-color: #334155;
+    border: 2px solid #475569;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease;
+}
+
+.pokemon-container:hover {
+    transform: translateY(-3px);
+}
+
+/* Colores por tipo */
+.fire { background-color: #9a3412; border-color: #fb923c; }
+.grass { background-color: #166534; border-color: #4ade80; }
+.water { background-color: #1e40af; border-color: #93c5fd; }
+.electric { background-color: #854d0e; border-color: #facc15; }
+.flying { background-color: #334155; border-color: #bae6fd; }
+.poison { background-color: #6b21a8; border-color: #d8b4fe; }
+
+.pokemon-container p.pokemon-card,
+.pokemon-container h3.pokemon-card {
+    margin: 0;
+    padding: 4px 10px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    text-transform: capitalize;
+}
+
+.pokemon-container img.pokemon-card {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    background-color: #0f172a;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.pokemon-container a {
+    margin-top: 4px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background-color: #0f172a;
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border: 1px solid #475569;
+}
+
+.pokemon-container a:hover {
+    background-color: #1e293b;
+    color: #fef08a;
+}
+
+/* Formulario lateral */
+main.pokemons form {
+    background-color: #1e293b;
+    color: #f8fafc;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #475569;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 20px;
+}
+
+main.pokemons fieldset {
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 0;
+}
+
+main.pokemons legend {
+    color: #facc15;
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+main.pokemons form fieldset > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+main.pokemons input[type="text"] {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+main.pokemons button[type="submit"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #dc2626;
+    color: #f8fafc;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main.pokemons button[type="submit"]:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 850px) {
+    main.pokemons {
+        grid-template-columns: 1fr;
+    }
+
+    main.pokemons form {
+        position: static;
+    }
+}
+.vaMal{
+    background-color: #7f1d1d;
+    border: 2px solid darkred;
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+}
