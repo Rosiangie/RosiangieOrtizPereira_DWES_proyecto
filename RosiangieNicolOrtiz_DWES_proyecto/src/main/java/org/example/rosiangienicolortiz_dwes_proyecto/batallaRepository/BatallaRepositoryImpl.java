@@ -41,14 +41,16 @@ public class BatallaRepositoryImpl implements BatallaRepository{
 
     @Override
     public Batalla findById(Long id) {
-        Batalla b = new Batalla();
+        if(id==null){
+            return null;
+        }
 
-        for(int i = 0; i<this.repository.size(); i++){
-            if(this.repository.get(i).getId().equals(id)){
-                b = this.repository.get(i);
+        for(Batalla batalla:this.repository){
+            if(id.equals(batalla.getId())){
+               return batalla;
             }
         }
-        return b;
+        return null;
     }
 
     @Override

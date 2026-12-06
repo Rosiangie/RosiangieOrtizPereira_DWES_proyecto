@@ -5,13 +5,18 @@ import org.example.rosiangienicolortiz_dwes_proyecto.batallaModel.Batalla;
 
 public final class BatallaMapper {
 
+
+
+
     public static BatallaDto toBatallaDto(Batalla batalla){
+
 
         BatallaDto dto = new BatallaDto();
         dto.setId(batalla.getId());
         dto.setEstadoBatalla(batalla.getEstadoBatalla());
         dto.setHora(batalla.getHora());
-        dto.setMovimientos(batalla.getMovimientos());
+        dto.setMovimientos(batalla.getMovimientosUsuario());
+        dto.setRival(batalla.getRival());
         dto.setUsuario(batalla.getUsuario());
         dto.setRival(batalla.getRival());
         dto.setVidaRival(batalla.getVidaRival());
@@ -23,7 +28,8 @@ public final class BatallaMapper {
         batalla.setId(batallaDto.getId());
         batalla.setEstadoBatalla(batallaDto.getEstadoBatalla());
         batalla.setHora(batallaDto.getHora());
-        batalla.setMovimientos(batallaDto.getMovimientos());
+        batalla.setMovimientosUsuario(batallaDto.getMovimientos());
+        batalla.setRival(batallaDto.getRival());
         batalla.setUsuario(batallaDto.getUsuario());
         batalla.setRival(batallaDto.getRival());
         batalla.setVidaRival(batallaDto.getVidaRival());

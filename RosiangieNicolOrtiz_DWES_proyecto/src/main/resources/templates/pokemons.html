@@ -17,6 +17,12 @@
             <a th:href="@{/pokemons/{id}(id=${pokemon.getId()})}">Detalle</a>
         </div>
     </div>
+    <div th:if="${error}" class="vaMal" >
+        <span th:text="${error}"></span>
+    </div>
+    <div th:if="${aviso}" class="vaBien">
+        <span th:text="${aviso}"></span>
+    </div>
     <form th:action="@{/batalla}" method="post">
         <fieldset>
             <legend>Nombre Pokemon</legend>
@@ -27,6 +33,7 @@
             </div>
         </fieldset>
     </form>
+
 
     </main>
 <footer th:insert="~{fragments/footer :: footer}"></footer>

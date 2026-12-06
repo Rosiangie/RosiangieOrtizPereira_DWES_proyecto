@@ -167,3 +167,11 @@ main.pokemons button[type="submit"]:hover {
         position: static;
     }
 }
+.vaMal{
+    background-color: #7f1d1d;
+    border: 2px solid darkred;
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+}

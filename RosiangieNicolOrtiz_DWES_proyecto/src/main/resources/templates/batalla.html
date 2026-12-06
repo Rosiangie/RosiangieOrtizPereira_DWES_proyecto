@@ -10,7 +10,13 @@
     <h1>Batalla</h1>
     <p> ID: <span th:text="${batalla.getId()}"></span></p>
     <p> Estado <span th:text="${batalla.getEstadoBatalla()}"></span></p>
-    <p> Hora <span th:text="${batalla.getHora()}"></span></p>
+    <p> Hora <span th:text="${batalla.getHora() != null ? #temporals.format(batalla.hora, 'dd/MM/yyyy HH:mm') : ''}"></span></p>
+</div>
+<div th:if="${error}" class="vaMal" >
+    <span th:text="${error}"></span>
+</div>
+<div th:if="${aviso}" class="vaBien">
+    <span th:text="${aviso}"></span>
 </div>
 <section class="pelea" th:if="${batalla.getUsuario() != null}" >
     <div class="PokemonUsuario">
@@ -19,7 +25,7 @@
         <p> Vida: <span th:text="${batalla.getVidaUsuario()}"></span></p>
         <img class="pokemon-card" th:src="${batalla.getUsuario().getSprites().getFront_default()}">
         <h3>Movimientos</h3>
-        <ul th:if="${batalla.movimientos != null}" th:each="movimiento : ${batalla.getMovimientos()}">
+        <ul th:if="${batalla.getMovimientosUsuario != null}" th:each="movimiento : ${batalla.getMovimientosUsuario()}">
         <li th:text="${movimiento.getName()}"></li>
         </ul>
     </div>
@@ -30,7 +36,7 @@
         <p> Vida: <span th:text="${batalla.getVidaRival()}"></span></p>
         <img class="pokemon-card" th:src="${batalla.getRival().getSprites().getFront_default()}">
         <h3>Movimientos</h3>
-        <ul th:if="${batalla.movimientos != null}" th:each="movimiento : ${batalla.getMovimientos()}">
+        <ul th:if="${batalla.getMovimientosRival() != null}" th:each="movimiento : ${batalla.getMovimientosRival()}">
             <li th:text="${movimiento.getName()}"></li>
         </ul>
     </div>

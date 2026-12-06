@@ -54,7 +54,7 @@ public class BatallaServiceImpl implements BatallaService{
     public Batalla findById(Long id) {
         Batalla b = this.repositoryBatalla.findById(id);
         if(b==null){
-            throw  new BatallaNula("ERROR FINDBYID: No existe ningun elemento con "+ id+ "No existe en el repositorio");
+            throw  new BatallaNula("ERROR: No existe ninguna batalla con id nro: " + id+ " en nuestra base de datos");
         }
         return b;
     }
@@ -72,13 +72,21 @@ public class BatallaServiceImpl implements BatallaService{
         b.setHora(LocalDateTime.now());
 
         //Genarar movimientos aleatorios de pokemones
-        List<Moves> m = p.getMoves();
-        List<Moves> aleatorios = new ArrayList<>();
+        List<Moves> mU = p.getMoves();
+        List<Moves> mR = pR.getMoves();
+        List<Moves> aleatoriosU = new ArrayList<>();
+        List<Moves> aleatoriosR = new ArrayList<>();
 
         for(int i = 0; i<4; i++){
-            aleatorios.add(m.get((int)(Math.random()* m.size())));
+            aleatoriosU.add(mU.get((int)(Math.random()* mU.size())));
         }
-        b.setMovimientos(aleatorios);
+        b.setMovimientosUsuario(aleatoriosU);
+
+        for(int i = 0; i<4; i++){
+            aleatoriosR.add(mR.get((int)(Math.random()* mR.size())));
+        }
+
+        b.setMovimientosRival(aleatoriosR);
 
         //ubicar vida
         b.setVidaUsuario(p.getStats().stream().filter(v-> v.getName().equals("hp")).findFirst().map(v-> v.getValue()).orElse(0));

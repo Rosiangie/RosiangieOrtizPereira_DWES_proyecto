@@ -6,6 +6,7 @@ import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Moves;
 import org.example.rosiangienicolortiz_dwes_proyecto.pokemonModelo.Pokemon;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class Batalla {
@@ -13,17 +14,19 @@ public class Batalla {
     private LocalDateTime hora;
     private PokemonDTO usuario;
     private PokemonDTO rival;
-    private List<Moves> movimientos;
+    private List<Moves> movimientosUsuario;
+    private List<Moves> movimientosRival;
     private int vidaUsuario;
     private  int vidaRival;
     private Estado estadoBatalla;
 
-    public Batalla(Long id, LocalDateTime hora, PokemonDTO usuario, PokemonDTO rival, List<Moves> movimientos, int vidaUsuario, int vidaRival, Estado estadoBatalla) {
+    public Batalla(Long id, LocalDateTime hora, PokemonDTO usuario, PokemonDTO rival, List<Moves> movimientosUsuario,List<Moves> movimientosRival, int vidaUsuario, int vidaRival, Estado estadoBatalla) {
         this.id = id;
-        this.hora = hora;
+        setHora(hora);
         this.usuario = usuario;
         this.rival = rival;
-        this.movimientos = movimientos;
+        this.movimientosUsuario = movimientosUsuario;
+        this.movimientosRival = movimientosRival;
         this.vidaUsuario = vidaUsuario;
         this.vidaRival = vidaRival;
         this.estadoBatalla = estadoBatalla;
@@ -41,12 +44,14 @@ public class Batalla {
     }
 
     public LocalDateTime getHora() {
-        return hora;
+    return this.hora;
     }
 
     public void setHora(LocalDateTime hora) {
-        this.hora = hora;
+       this.hora = hora;
     }
+
+
 
     public PokemonDTO getUsuario() {
         return usuario;
@@ -60,16 +65,24 @@ public class Batalla {
         return rival;
     }
 
+    public List<Moves> getMovimientosRival() {
+        return movimientosRival;
+    }
+
+    public void setMovimientosRival(List<Moves> movimientosRival) {
+        this.movimientosRival = movimientosRival;
+    }
+
     public void setRival(PokemonDTO rival) {
         this.rival = rival;
     }
 
-    public List<Moves> getMovimientos() {
-        return movimientos;
+    public List<Moves> getMovimientosUsuario() {
+        return movimientosUsuario;
     }
 
-    public void setMovimientos(List<Moves> movimientos) {
-        this.movimientos = movimientos;
+    public void setMovimientosUsuario(List<Moves> movimientos) {
+        this.movimientosUsuario = movimientos;
     }
 
     public int getVidaUsuario() {

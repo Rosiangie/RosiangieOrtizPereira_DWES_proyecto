@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class PokemonControlador {
@@ -27,7 +28,7 @@ public class PokemonControlador {
     }
 
     @PostMapping("/pokemons")
-    public String lista(@Valid @ModelAttribute("entrenador") Entrenador entrenador, BindingResult errores) {
+    public String lista(@Valid @ModelAttribute("entrenador") Entrenador entrenador, BindingResult errores, RedirectAttributes r, Model model) {
         if (errores.hasErrors()) {
             return "index";
         }
